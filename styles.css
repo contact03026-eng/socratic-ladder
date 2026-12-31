@@ -200,9 +200,13 @@ a { color: var(--accent-2); }
 .gate {
   padding: 28px;
   display: grid; place-items: center;
+  flex: 1;
   border-top: 1px solid var(--line);
   background: linear-gradient(180deg, #fffdf9, #f7f3ea);
 }
+
+.chat-panel.disconnected .chat { display: none; }
+.chat-panel.disconnected .gate { border-top: 0; }
 
 .gate-card { max-width: 420px; text-align: center; }
 .gate-icon { font-size: 26px; }
