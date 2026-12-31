@@ -52,6 +52,7 @@ const el = {
   connect: document.getElementById("connect"),
   chat: document.getElementById("chat"),
   gate: document.getElementById("gate"),
+  panel: document.querySelector(".chat-panel"),
   input: document.getElementById("input"),
   send: document.getElementById("send"),
   composer: document.getElementById("composer"),
@@ -105,6 +106,7 @@ function escapeHtml(s) {
 
 function setConnected(on) {
   el.gate.hidden = on;
+  el.panel.classList.toggle("disconnected", !on);
   el.input.disabled = !on;
   el.send.disabled = !on || state.busy;
   if (on && state.messages.length === 0) {
