@@ -1,5 +1,7 @@
 # Socratic Ladder
 
+[![Made with pollinations.ai](https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg)](https://pollinations.ai/?ref=badge)
+
 **A tutor that only asks questions.**
 
 [Open the app](https://contact03026-eng.github.io/socratic-ladder/) · [Pollinations](https://pollinations.ai)
