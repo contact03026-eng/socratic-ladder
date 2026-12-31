@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Socratic Ladder — a tutor that only asks questions</title>
+  <meta name="description" content="A tutor that never gives the answer. It climbs a ladder of questions until you find it yourself. Powered by Pollinations." />
+  <meta name="theme-color" content="#faf7f2" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Georgia,serif' fill='%23fff' text-anchor='middle'%3E%3F%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Socratic Ladder home">
+      <span class="logo" aria-hidden="true">?</span>
+      <span class="brand-text">
+        <strong>Socratic Ladder</strong>
+        <span class="tagline">A tutor that only asks questions.</span>
+      </span>
+    </a>
+    <div class="account" aria-label="Pollinations account">
+      <polli-connect id="connect" budget="1" expiry="7" models="text" label="Connect to learn"></polli-connect>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="ladder" aria-label="Question ladder">
+      <h2>The ladder</h2>
+      <p class="ladder-sub">Each rung is a kind of question. The tutor climbs one rung every two of your answers.</p>
+      <ol id="ladder-list" class="ladder-list"></ol>
+
+      <div class="stats" aria-live="polite">
+        <div class="stat"><span id="stat-questions">0</span><small>questions asked</small></div>
+        <div class="stat"><span id="stat-rung">1/5</span><small>current rung</small></div>
+      </div>
+
+      <div class="promise">
+        <span aria-hidden="true">✓</span>
+        <p>Every reply is a question. If the tutor slips and states an answer, it corrects itself before you see it.</p>
+      </div>
+    </aside>
+
+    <section class="chat-panel" aria-label="Conversation">
+      <div id="chat" class="chat" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+      <div id="gate" class="gate" hidden>
+        <div class="gate-card">
+          <span class="gate-icon" aria-hidden="true">🔒</span>
+          <h2>Connect to start</h2>
+          <p>Sign in with your Pollinations account to spend a few cents from your own balance. No key to paste, no card needed.</p>
+          <p class="gate-hint">Use the <strong>Connect to learn</strong> button in the top right.</p>
+        </div>
+      </div>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <label class="sr-only" for="input">Your answer or question</label>
+        <textarea id="input" rows="2" placeholder="Tell me what you want to understand…" maxlength="2000" disabled></textarea>
+        <div class="composer-actions">
+          <button type="button" id="new-topic" class="ghost">New topic</button>
+          <button type="submit" id="send" class="primary" disabled>
+            Send <span class="kbd">⏎</span>
+          </button>
+        </div>
+      </form>
+
+      <p class="footnote">
+        Powered by <a href="https://pollinations.ai" target="_blank" rel="noopener">Pollinations</a>.
+        Your messages stay in this tab; nothing is stored on a server. Please don’t share personal details.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Socratic Ladder · a question-only tutor</span>
+    <a href="https://github.com/pollinations/pollinations/issues/23941" target="_blank" rel="noopener">Built for a Pollinations quest</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
